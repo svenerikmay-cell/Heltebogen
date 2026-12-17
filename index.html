@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Heltebogen"><meta name="theme-color" content="#3a1b4c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Heltebogen</title>
+<meta name="claude:search" content="En digital karakterbog til AD&amp;D 2. udgave, hvor man fører sin egen karakter og resten af gruppens karakterer. Egen karakter med beregnet THAC0, redningskast, evnebonusser, hit points, våben og besværgelser. Rejsefæller og NPC'er beskrives til rollespil med søgning: udseende, personlighed, baggrund, forhold, fælles øjeblikke og adskilt spillerviden. Dyb lilla og guld i et klassisk fantasy-udtryk, som et karakterark og en rollespilsdagbog i én app.">
+<style>
+@font-face{font-family:'Cinzel';font-weight:600;font-style:normal;font-display:swap;src:url(cinzel-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:700;font-style:normal;font-display:swap;src:url(cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-style:normal;font-display:swap;src:url(alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-style:normal;font-display:swap;src:url(alegreya-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-style:normal;font-display:swap;src:url(alegreya-sans-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140f18);--card:light-dark(#f5f0f7,#201926);--field:light-dark(#fff,#16111a);--ink:light-dark(#1d1422,#f1eaf4);--mute:light-dark(#6a5c72,#a99cb1);--line:light-dark(#e2d8e7,#3a3042);--plum:#3a1b4c;--gold:#e0ae2e;--acc:light-dark(#8c5c00,#f0bf45);--red:light-dark(#b8322a,#ff6a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.big,.cz{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer;font-weight:500}
+input,select,textarea{font-size:16px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label,.lb{font-size:14px;color:var(--mute);display:block}
+.m{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--plum);color:#f6eefa;padding:calc(env(safe-area-inset-top,0px) + 22px) max(4vw,16px,env(safe-area-inset-right,0px)) 6px max(4vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--plum);z-index:6}
+.top{display:flex;align-items:center;gap:14px;max-width:1100px;margin:auto}
+.top svg{flex:none}
+header h1{font-size:clamp(32px,6vw,48px)}
+#sub{margin:4px 0 0;color:#dccbe6}
+#st{margin-left:auto;font-size:14px;color:#dccbe6;border:1px solid #6b4a80;border-radius:99px;padding:4px 12px;text-align:center}
+#smp{max-width:1100px;margin:10px auto 0;font-size:14px;color:#dccbe6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--plum);padding:10px max(4vw,16px) 14px}
+nav div{display:flex;gap:8px;max-width:1100px;margin:auto;flex-wrap:wrap}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;color:#f6eefa;text-decoration:none;font-weight:700;border:1px solid #6b4a80}
+nav a.on{background:var(--gold);border-color:var(--gold);color:#241030}
+@media(max-width:520px){#st{display:none}nav div{gap:6px}nav a{padding:0 11px;font-size:15px}}
+</style>
+<header>
+<div class="top">
+<svg viewBox="0 0 100 100" width="48" height="48" aria-hidden="true"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="#e0ae2e"/><polygon points="50,24 76,66 24,66" fill="#f5d474"/><g fill="none" stroke="#3a1b4c" stroke-width="3" stroke-linejoin="round"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28"/><polygon points="50,24 76,66 24,66"/><path d="M50 4V24M8 28 50 24 92 28M8 28 24 66M92 28 76 66M8 72 24 66M92 72 76 66M50 96 24 66M50 96 76 66"/></g><text x="50" y="58" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" fill="#3a1b4c">20</text></svg>
+<div><h1>Heltebogen</h1><p id="sub">Cormyr · 1357 DR</p></div>
+<span id="st" role="status">Henter…</span>
+</div>
+<p id="smp" hidden>Fiktive eksempelkarakterer: ret dem til, eller slet dem under Data.</p>
+</header>
+<nav aria-label="Visninger"><div><a href="#mig">Min karakter</a><a href="#gruppen">Gruppen</a><a href="#npc">NPC'er</a><a href="#data">Data</a></div></nav>
+
+<style>
+main{max-width:1100px;margin:auto;padding:16px max(4vw,16px) 56px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-top:16px}
+.card h3{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.card h4{font-size:16px;margin:16px 0 8px}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px;padding-top:8px}
+.hero h2{font-size:clamp(30px,5.5vw,46px)}
+.sub{color:var(--mute);margin:8px 0 0}
+.tag{font:700 14px "Alegreya Sans",sans-serif;background:var(--gold);color:#241030;border-radius:99px;padding:2px 10px;vertical-align:middle}
+.pri{background:var(--plum);border-color:var(--plum);color:#fff}
+.danger{color:var(--red);border-color:currentColor}
+.vit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.vit>div{background:var(--card);border-radius:16px;padding:16px}
+.hpbox{grid-column:span 2}
+@media(min-width:640px){.vit{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}.hpbox{grid-column:auto}}
+.big{font-size:clamp(38px,6vw,54px);margin-top:4px}
+.big small{font-size:.42em;color:var(--mute)}
+.big input{font:inherit;width:3.2em;padding:2px 6px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:inherit;transition:width .3s}
+.bar i.low{background:var(--red)}
+.hpb{display:flex;gap:8px}
+.hpb button{flex:1;font-weight:700;padding:0 6px}
+.st{color:var(--red);font-weight:700;font-size:15px;margin:6px 0 0;min-height:1em}
+.xpi{font:700 26px Cinzel,serif;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 16px;align-items:start}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.card h3+.row{border-top:0}
+.row small{display:block}
+.ab label,.ab .an{font-size:16px;color:var(--ink);display:inline}
+input.av{width:4.6em}
+.av{font:700 24px Cinzel,serif}
+.am{color:var(--mute);font-size:15px}
+.svv{font:700 28px Cinzel,serif;text-align:right}
+.ov{grid-column:1/-1}
+.tac{display:inline-flex;align-items:center;gap:8px;font:500 16px "Alegreya Sans",sans-serif}
+.tac b{font:700 24px Cinzel,serif;min-width:1.6em;text-align:center}
+.tac button{width:44px;padding:0;font-size:20px}
+.wp b{font-size:18px}
+.need{text-align:right}
+.need b{display:block;font:700 34px Cinzel,serif;color:var(--acc);line-height:1}
+.need small{color:var(--mute);font-size:14px}
+.we,.se,.cr{display:grid;gap:8px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}
+.we{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.se,.cr{grid-template-columns:minmax(0,1fr) 5em auto}
+.spl{display:flex;flex-wrap:wrap;gap:8px}
+.sp{display:inline-flex;align-items:center;gap:10px;background:var(--field);text-align:left}
+.sp .lv{font:700 15px Cinzel,serif;background:var(--plum);color:#fff;border-radius:6px;padding:1px 7px}
+.sp.used{opacity:.55;text-decoration:line-through}
+.coins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:480px){.coins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pre{white-space:pre-wrap;margin:0}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+textarea{resize:vertical}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-weight:700;text-decoration:none}
+.ghead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:8px}
+.ghead h2{font-size:clamp(30px,5vw,42px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.pc{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pc{color:inherit;text-decoration:none}.pc[hidden]{display:none}.srch{margin-top:16px;max-width:520px}
+.pc h3{font-size:22px;margin-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--gold)}
+.r0 .dots i.f,.r1 .dots i.f{background:var(--red)}
+.fb{margin-top:14px}.card h3+.fb{margin-top:0}
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 24px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+.seg .on{background:var(--gold);border-color:var(--gold);color:#241030;font-weight:700}
+.ooc{background:transparent;border:2px dashed var(--line)}
+.la{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:8px;align-items:end}
+@media(max-width:560px){.la{grid-template-columns:minmax(0,1fr)}}
+.log{list-style:none;margin:16px 0 0;padding:0}
+.log li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.log li b{font-size:15px;color:var(--acc)}
+.log li button{grid-row:1/3;grid-column:2;align-self:center}
+.xf{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.card h3+.xf{border-top:0;padding-top:0}.xf button{justify-self:start}
+.clip{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;padding:40px 18px}
+</style>
+<main id="view" aria-live="polite"><p class="empty">Henter karakterer…</p></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),V=$('#view'),LS='heltebogen.v1';
+const GR={Fighter:'w',Paladin:'w',Ranger:'w',Cleric:'p',Druid:'p','Specialty priest':'p',Thief:'r',Bard:'r',Mage:'z','Specialist wizard':'z'};
+const CLS=Object.keys(GR);
+const SV={w:[[0,[16,18,17,20,19]],[2,[14,16,15,17,17]],[4,[13,15,14,16,16]],[6,[11,13,12,13,14]],[8,[10,12,11,12,13]],[10,[8,10,9,9,11]],[12,[7,9,8,8,10]],[14,[5,7,6,5,8]],[16,[4,6,5,4,7]],[999,[3,5,4,4,6]]],
+p:[[3,[10,14,13,16,15]],[6,[9,13,12,15,14]],[9,[7,11,10,13,12]],[12,[6,10,9,12,11]],[15,[5,9,8,11,10]],[18,[4,8,7,10,9]],[999,[2,6,5,8,7]]],
+r:[[4,[13,14,12,16,15]],[8,[12,12,11,15,13]],[12,[11,10,10,14,11]],[16,[10,8,9,13,9]],[20,[9,6,8,12,7]],[999,[8,4,7,11,5]]],
+z:[[5,[14,11,13,15,12]],[10,[13,9,11,13,10]],[15,[11,7,9,11,8]],[20,[10,5,7,9,6]],[999,[8,3,5,7,4]]]};
+const SVN=['Lammelse, gift, dødsmagi','Stav, stok, tryllestav','Forstening, forvandling','Dragepust','Besværgelse'];
+const AB=[['str','Styrke'],['dex','Behændighed'],['con','Udholdenhed'],['int','Intelligens'],['wis','Visdom'],['cha','Karisma']];
+const COIN=[['pp','Platin'],['gp','Guld'],['ep','Elektrum'],['sp','Sølv'],['cp','Kobber']];
+const META={me:null,camp:'Cormyr',date:'1357 DR',sample:false};
+
+let S={chars:{},meta:{...META}},db=null,dlns=null,mode=window.claude?.use?'db':'local',loaded=false,edit=false,keepEdit=false,tac=5,arm=null,pend=false;
+const dirty=new Set(),tm={},busy={},again={};
+
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const sg=n=>(n<0?'−':'+')+Math.abs(n);
+const fmt=n=>num(n).toLocaleString('da-DK');
+const nid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=()=>({id:nid(),o:Date.now(),name:'Ny helt',player:'',race:'Menneske',align:'',deity:'',classes:[{c:'Fighter',l:1}],xp:0,xpNext:2000,hp:10,hpMax:10,ac:10,acNote:'',thac0o:'',saveo:['','','','',''],ab:{str:'10',dex:'10',con:'10',int:'10',wis:'10',cha:'10'},wpn:[],spl:[],gear:'',coin:{pp:0,gp:0,ep:0,sp:0,cp:0},special:'',notes:'',role:'',look:'',pers:'',voice:'',quotes:'',bg:'',goal:'',secret:'',ooc:'',rel:2,relTxt:'',log:[],extra:[],kind:'pc',place:'',faction:'',status:''});
+const norm=(d,id)=>{const x=JSON.parse(JSON.stringify(d||{})),b=blank(),r=Object.assign(b,x);r.id=id;
+ r.ab=Object.assign(blank().ab,x.ab||{});r.coin=Object.assign(blank().coin,x.coin||{});
+ r.saveo=[...(Array.isArray(x.saveo)?x.saveo:[]),'','','','',''].slice(0,5);
+ for(const k of['classes','wpn','spl','log','extra'])r[k]=Array.isArray(x[k])?x[k].filter(v=>v&&typeof v=='object'):[];return r};
+try{const x=JSON.parse(localStorage.getItem(LS));if(x&&x.chars){S.meta={...META,...x.meta};for(const[id,c]of Object.entries(x.chars))S.chars[id]=norm(c,id)}}catch(_){}
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}};
+const st=t=>{$('#st').textContent=t};
+
+/* AD&D 2e-regler */
+const t0=(g,l)=>{l=Math.max(1,l|0);return Math.max(1,g=='w'?21-l:g=='p'?20-2*Math.floor((l-1)/3):g=='r'?20-Math.floor((l-1)/2):20-Math.floor((l-1)/3))};
+const cl=c=>(c.classes||[]).filter(k=>GR[k.c]);
+const thac0=c=>{const a=cl(c);return a.length?Math.min(...a.map(k=>t0(GR[k.c],num(k.l)))):20};
+const sv=c=>{const a=cl(c),rows=a.length?a.map(k=>SV[GR[k.c]].find(r=>num(k.l)<=r[0])[1]):[SV.w[0][1]];return[0,1,2,3,4].map(i=>Math.min(...rows.map(r=>r[i])))};
+const strM=s=>{const m=String(s??'').trim().match(/^(\d+)(?:\s*\/\s*(\d+))?/);if(!m)return[0,0];const n=+m[1],e=m[2]!=null?(+m[2]||100):null;
+ if(n<=3)return[-3,-1];if(n<=5)return[-2,-1];if(n<=7)return[-1,0];if(n<=15)return[0,0];if(n==16)return[0,1];if(n==17)return[1,1];
+ if(n==18){if(e==null)return[1,2];if(e<=50)return[1,3];if(e<=75)return[2,3];if(e<=90)return[2,4];if(e<=99)return[2,5];return[3,6]}
+ return[[3,7],[3,8],[4,9],[4,10],[5,11],[6,12],[7,14]][Math.min(n,25)-19]};
+const dexM=n=>n<=3?[-3,4]:n==4?[-2,3]:n==5?[-1,2]:n==6?[0,1]:n<=14?[0,0]:n==15?[0,-1]:n==16?[1,-2]:n==17?[2,-3]:n==18?[2,-4]:n<=20?[3,-4]:n<=23?[4,-5]:[5,-6];
+const conM=(n,w)=>n<=3?-2:n<=6?-1:n<=14?0:n==15?1:n==16?2:w?(n==17?3:n==18?4:5):2;
+const wisM=n=>n<=3?-3:n==4?-2:n<=7?-1:n<=14?0:Math.min(4,n-14);
+const ov=v=>v!==''&&v!=null&&isFinite(+v);
+
+const calc=c=>{const a=cl(c),au=thac0(c),T=ov(c.thac0o)?+c.thac0o:au,s=sv(c),ab=c.ab||{};
+ const[sh,sd]=strM(ab.str),[dm,da]=dexM(num(ab.dex)),war=a.some(k=>GR[k.c]=='w');
+ const o={thac0:T,auto:au,tsrc:ov(c.thac0o)?`Overstyret (beregnet: ${au})`:'Beregnet ud fra klasse og niveau'};
+ s.forEach((v,i)=>{const x=c.saveo[i];o['sa'+i]=v;o['sv'+i]=ov(x)?+x:v;o['ss'+i]=ov(x)?`Overstyret (beregnet: ${v})`:''});
+ o.mstr=`Ram ${sg(sh)} · skade ${sg(sd)}`;o.mdex=`Afstand ${sg(dm)} · AC ${sg(da)}`;
+ o.mcon=`HP ${sg(conM(num(ab.con),war))} pr. terning`;const wm=wisM(num(ab.wis));o.mwis=wm?`Magisk forsvar ${sg(wm)}`:'';o.mint='';o.mcha='';
+ const hp=num(c.hp),mx=num(c.hpMax);o.hp=hp;o.hpmax=mx;o.hpp=mx>0?Math.max(0,Math.min(100,Math.round(hp/mx*100))):0;
+ o.hpst=hp<=-10?'Død':hp<=0?'Bevidstløs':hp<=mx/4?'Hårdt såret':'';
+ const xp=num(c.xp),nx=num(c.xpNext);o.xpp=nx>0?Math.min(100,Math.round(xp/nx*100)):0;o.xpt=nx>0?(xp>=nx?'Klar til nyt niveau':`${fmt(nx-xp)} XP til næste niveau`):'';
+ c.wpn.forEach((w,i)=>{const tot=(w.r?dm:sh)+num(w.b),db=(w.r?0:sd)+num(w.b);o['hit'+i]=Math.min(20,Math.max(2,T-tac-tot))+'+';o['bon'+i]='Ram '+sg(tot);o['dmg'+i]=(w.d||'–')+(db?' '+sg(db):'')});
+ o.spc=c.spl.length?`${c.spl.filter(x=>!x.u).length} af ${c.spl.length} klar`:'';
+ const k=c.coin;o.gpt=`≈ ${fmt(Math.round((num(k.pp)*5+num(k.gp)+num(k.ep)/2+num(k.sp)/10+num(k.cp)/100)*10)/10)} gm i alt`;
+ o.sub=(c.kind=='npc'?[c.race,c.role,c.place,c.faction,c.status&&c.status!='Levende'?c.status:'']:[c.race,c.role||c.classes.map(k=>`${k.c} ${k.l}`).join(' / '),c.align,c.player?'spilles af '+c.player:'']).filter(Boolean).join(' · ');
+ return o};
+
+/* Visninger */
+const list=()=>Object.values(S.chars).sort((a,b)=>(b.id==S.meta.me)-(a.id==S.meta.me)||num(a.o)-num(b.o)||String(a.name).localeCompare(String(b.name),'da'));
+
+const H=(c,e)=>{const k=esc(c.id),fid=p=>`f-${k}-${p.replace(/\./g,'-')}`;
+ const F=(p,v,x={})=>(!e&&!x.a)?`<span class="${x.c||''}">${esc(v)}</span>`:`<input id="${fid(p)}" data-p="${p}" value="${esc(v)}"${x.n?` data-t="n" inputmode="${x.s?'text':'numeric'}"`:''}${x.c?` class="${x.c}"`:''}${x.ph!=null?` placeholder="${esc(x.ph)}"`:''}${x.l?` aria-label="${esc(x.l)}"`:''}>`;
+ const TA=(p,v,x={})=>(!e&&!x.a)?`<p class="pre">${esc(v)||'–'}</p>`:`<textarea id="${fid(p)}" data-p="${p}" rows="4"${x.l?` aria-label="${x.l}"`:''}>${esc(v)}</textarea>`;
+ const L=(p,t)=>`<label for="${fid(p)}">${t}</label>`;
+ const FB=(p,t)=>e?`<div class="fb">${L(p,t)}${TA(p,c[p])}</div>`:(String(c[p]??'').trim()?`<div class="fb"><span class="lb">${t}</span><p class="pre">${esc(c[p])}</p></div>`:'');
+ const SEC=(t,inner,cls='')=>`<section class="card${cls}"><h3>${t}</h3>${inner||'<p class="m">Intet skrevet endnu. Tryk Rediger for at tilføje.</p>'}</section>`;
+ const XF=()=>(c.extra.length||e)?SEC('Egne felter',e?c.extra.map((x,i)=>`<div class="xf">${F('extra.'+i+'.t',x.t,{l:'Feltnavn',ph:'Feltnavn, fx Familie'})}${TA('extra.'+i+'.v',x.v,{l:'Indhold'})}<button data-a="rmx" data-i="${i}">Fjern felt</button></div>`).join('')+'<div class="acts"><button data-a="addx">+ Eget felt</button></div>'
+  :c.extra.map(x=>String(x.v??'').trim()?`<div class="fb"><span class="lb">${esc(x.t||'Uden navn')}</span><p class="pre">${esc(x.v)}</p></div>`:'').join('')):'';
+ return{k,fid,F,TA,L,FB,SEC,XF}};
+const pcs=()=>list().filter(c=>c.kind!='npc');
+const sheet=(c,me)=>{const o=calc(c),e=edit,{k,fid,F,TA,L,FB,SEC,XF}=H(c,e);
+ const hero=e?`<section class="card"><h3>Grundoplysninger <button class="pri" data-a="edit">Færdig</button></h3>
+<div class="fg">${[['name','Navn'],['player','Spiller'],['race','Race'],['align','Livssyn'],['deity','Gud']].map(([p,t])=>`<div>${L(p,t)}${F(p,c[p])}</div>`).join('')}</div>
+<h4>Klasser og niveau</h4>${c.classes.map((x,i)=>`<div class="cr"><select id="${fid('classes.'+i+'.c')}" data-p="classes.${i}.c" aria-label="Klasse">${CLS.map(n=>`<option${n==x.c?' selected':''}>${n}</option>`).join('')}</select>${F('classes.'+i+'.l',x.l,{n:1,l:'Niveau'})}<button data-a="rmc" data-i="${i}">Fjern</button></div>`).join('')}
+<div class="acts"><button data-a="addc">+ Klasse</button></div></section>`
+ :`<section class="hero"><div><h2>${esc(c.name)}${me?' <span class="tag">Dig</span>':''}</h2><p class="sub">${esc(o.sub)}</p></div><button data-a="edit">Rediger</button></section>`;
+ const vit=`<section class="vit">
+<div class="hpbox"><span class="lb">Hit points</span><div class="big"><span data-c="hp">${o.hp}</span> <small>/ <span data-c="hpmax">${o.hpmax}</span></small></div>
+<div class="bar"><i data-bar="hp" class="${o.hpp<25?'low':''}" style="width:${o.hpp}%"></i></div>
+<div class="hpb">${[-5,-1,1,5].map(v=>`<button data-a="hp" data-v="${v}" aria-label="${v<0?'Skade':'Helbred'} ${Math.abs(v)}">${v<0?'−':'+'}${Math.abs(v)}</button>`).join('')}</div>
+<p class="st" data-c="hpst">${o.hpst}</p>${e?L('hpMax','Maks HP')+F('hpMax',c.hpMax,{n:1}):''}</div>
+<div><span class="lb">Rustningsklasse</span><div class="big">${F('ac',c.ac,{n:1,s:1,l:'AC'})}</div>${e?L('acNote','Note')+F('acNote',c.acNote):`<small class="m">${esc(c.acNote)}</small>`}</div>
+<div><span class="lb">THAC0</span><div class="big" data-c="thac0">${o.thac0}</div><small class="m" data-c="tsrc">${esc(o.tsrc)}</small>${e?L('thac0o','Overstyr THAC0')+F('thac0o',c.thac0o,{n:1,s:1,ph:o.auto}):''}</div>
+<div>${L('xp','Erfaring (XP)')}${F('xp',c.xp,{a:1,n:1,c:'xpi'})}<div class="bar"><i data-bar="xp" style="width:${o.xpp}%"></i></div><small class="m" data-c="xpt">${o.xpt}</small>${e?L('xpNext','XP til næste niveau')+F('xpNext',c.xpNext,{n:1}):''}</div>
+</section>`;
+ const atk=`<section class="card"><h3>Angreb <span class="tac">Mod AC <button data-a="tac" data-v="-1" aria-label="Lavere AC">−</button><b id="tacv">${tac}</b><button data-a="tac" data-v="1" aria-label="Højere AC">+</button></span></h3>
+${c.wpn.map((w,i)=>e?`<div class="we"><div>${L('wpn.'+i+'.n','Våben')}${F('wpn.'+i+'.n',w.n)}</div><div><label for="${fid('wpn.'+i+'.r')}">Type</label><select id="${fid('wpn.'+i+'.r')}" data-p="wpn.${i}.r" data-t="b"><option value="0"${w.r?'':' selected'}>Nærkamp</option><option value="1"${w.r?' selected':''}>Afstand</option></select></div><div>${L('wpn.'+i+'.b','Magi/bonus')}${F('wpn.'+i+'.b',w.b,{n:1,s:1})}</div><div>${L('wpn.'+i+'.d','Skade S-M / L')}${F('wpn.'+i+'.d',w.d)}</div><div>${L('wpn.'+i+'.s','Hastighed')}${F('wpn.'+i+'.s',w.s,{n:1})}</div><button data-a="rmw" data-i="${i}">Fjern</button></div>`
+ :`<div class="row wp"><div><b>${esc(w.n)}</b><small class="m">${w.r?'Afstand':'Nærkamp'} · hastighed ${esc(w.s)} · skade <span data-c="dmg${i}">${esc(o['dmg'+i])}</span></small></div><div class="need"><small>Slå</small><b data-c="hit${i}">${o['hit'+i]}</b><small data-c="bon${i}">${o['bon'+i]}</small></div></div>`).join('')||(e?'':'<p class="m">Ingen våben endnu. Tryk Rediger for at tilføje.</p>')}
+${e?'<div class="acts"><button data-a="addw">+ Våben</button></div>':''}</section>`;
+ const abs=`<section class="card"><h3>Evner</h3>${AB.map(([p,t])=>`<div class="row ab"><span>${e?L('ab.'+p,t):`<span class="an">${t}</span>`}<small class="am" data-c="m${p}">${o['m'+p]}</small></span>${F('ab.'+p,c.ab[p],{c:'av'})}</div>`).join('')}</section>`;
+ const svs=`<section class="card"><h3>Redningskast</h3>${SVN.map((t,i)=>`<div class="row"><span>${t}<small class="m" data-c="ss${i}">${esc(o['ss'+i])}</small></span><span class="svv" data-c="sv${i}">${o['sv'+i]}</span>${e?`<span class="ov">${F('saveo.'+i,c.saveo[i],{n:1,ph:'Overstyr (beregnet: '+o['sa'+i]+')',l:'Overstyr '+t})}</span>`:''}</div>`).join('')}<p class="m">Slå mindst tallet på en d20. Beregnet ud fra klasse og niveau.</p></section>`;
+ const order=c.spl.map((s,i)=>[s,i]).sort((a,b)=>num(a[0].l)-num(b[0].l));
+ const spl=(c.spl.length||e)?`<section class="card"><h3>Besværgelser <span class="m" data-c="spc">${o.spc}</span>${c.spl.length&&!e?'<button data-a="day">Ny dag</button>':''}</h3>
+${e?c.spl.map((s,i)=>`<div class="se">${F('spl.'+i+'.n',s.n,{l:'Besværgelse',ph:'Navn'})}${F('spl.'+i+'.l',s.l,{n:1,l:'Niveau'})}<button data-a="rms" data-i="${i}">Fjern</button></div>`).join('')+'<div class="acts"><button data-a="adds">+ Besværgelse</button></div>'
+ :`<div class="spl">${order.map(([s,i])=>`<button class="sp${s.u?' used':''}" data-a="sp" data-i="${i}" aria-pressed="${!!s.u}"><span class="lv">${esc(s.l)}</span>${esc(s.n)}</button>`).join('')}</div><p class="m">Tryk på en besværgelse, når den er kastet.</p>`}</section>`:'';
+ const gear=`<section class="card"><h3>Udstyr og penge <span class="m" data-c="gpt">${o.gpt}</span></h3>
+<div class="coins">${COIN.map(([p,t])=>`<div>${L('coin.'+p,t)}${F('coin.'+p,c.coin[p],{a:1,n:1})}</div>`).join('')}</div>${L('gear','Udstyr')}${TA('gear',c.gear,{a:1})}</section>`;
+ const notes=`<div class="two"><section class="card"><h3>Særlige evner</h3>${TA('special',c.special,{l:'Særlige evner'})}</section><section class="card"><h3>Noter</h3>${TA('notes',c.notes,{a:1,l:'Noter'})}</section></div>`;
+ const foot=e?`<section class="card"><h3>Karakter</h3><div class="acts">${me?'':'<button data-a="setme">Sæt som min karakter</button>'}<button class="danger" data-a="del">Slet karakter</button></div></section>`:'';
+ const rpi=FB('look','Udseende')+FB('pers','Personlighed og maner')+FB('bg','Baggrund')+FB('goal','Mål og motiver');
+ const rp=SEC('Rollespil',rpi&&`<div class="fg2">${rpi}</div>`)+XF();
+ return `<div class="sheet" data-k="${k}">${hero}${vit}${rp}${atk}<div class="two">${abs}${svs}</div>${spl}${gear}${notes}${foot}</div>`};
+
+const REL=['Fjendtlig','Mistroisk','Neutral','Venlig','Fortrolig'],STAT=['Levende','Død','Forsvundet','Ukendt'];
+const meName=()=>S.chars[S.meta.me]?.name||'din karakter';
+const rv=c=>Math.max(0,Math.min(4,Math.round(num(c.rel))));
+const profile=c=>{const e=edit,npc=c.kind=='npc',{k,fid,F,L,FB,SEC,XF}=H(c,e),o=calc(c),r=rv(c),mn=esc(meName());
+ const hero=e?`<section class="card"><h3>Grundoplysninger <button class="pri" data-a="edit">Færdig</button></h3><div class="fg">${(npc?[['name','Navn'],['role','Titel eller rolle'],['race','Race'],['place','Hvor de holder til'],['faction','Tilhørsforhold']]:[['name','Navn'],['player','Spiller'],['race','Race'],['role','Klasse eller rolle']]).map(([p,t])=>`<div>${L(p,t)}${F(p,c[p])}</div>`).join('')}${npc?`<div>${L('status','Status')}<select id="${fid('status')}" data-p="status">${STAT.map(x=>`<option${x==c.status?' selected':''}>${x}</option>`).join('')}</select></div>`:''}</div></section>`
+ :`<section class="hero"><div><h2>${esc(c.name)}</h2><p class="sub">${esc(o.sub)}</p></div><button data-a="edit">Rediger</button></section>`;
+ const rel=`<section class="card"><h3>Forhold til ${mn}</h3><div class="seg" role="group" aria-label="Forhold">${REL.map((t,i)=>`<button data-a="rel" data-v="${i}" aria-pressed="${i==r}"${i==r?' class="on"':''}>${t}</button>`).join('')}</div>${FB('relTxt','Hvordan I har det med hinanden')}</section>`;
+ const two=`<div class="two">${SEC('Sådan fremstår de',FB('look','Udseende')+FB('pers','Personlighed')+FB('voice','Stemme og maner')+FB('quotes','Replikker'))}${SEC('Det ved '+mn,FB('bg','Baggrund')+FB('goal','Mål og motiver')+FB('secret','Hemmeligheder og rygter'))}</div>`+XF();
+ const log=`<section class="card"><h3>Fælles øjeblikke</h3><div class="la"><div><label for="lg-d">Dato i spillet</label><input id="lg-d" value="${esc(S.meta.date)}"></div><div><label for="lg-t">Hvad skete der?</label><textarea id="lg-t" rows="2"></textarea></div><button class="pri" data-a="addlog">Tilføj</button></div>
+${c.log.length?`<ol class="log">${c.log.map((x,i)=>`<li><b>${esc(x.d)}</b><p class="pre">${esc(x.t)}</p><button data-a="rmlog" data-i="${i}">Fjern</button></li>`).join('')}</ol>`:'<p class="m">Ingen øjeblikke skrevet ned endnu.</p>'}</section>`;
+ const ooc=SEC('Kun spillerviden','<p class="m">Det, du ved som spiller, men din karakter ikke ved. Hold det ude af rollespillet.</p>'+FB('ooc','Spillerviden'),' ooc');
+ const foot=e?`<section class="card"><h3>Karakter</h3><div class="acts">${npc?'':'<button data-a="setme">Sæt som min karakter</button>'}<button class="danger" data-a="del">Slet ${npc?'NPC':'karakter'}</button></div></section>`:'';
+ return `<a class="back" href="#${npc?'npc':'gruppen'}">← ${npc?"NPC'er":'Gruppen'}</a><div class="sheet" data-k="${k}">${hero}${rel}${two}${log}${ooc}${foot}</div>`};
+const card=c=>{const o=calc(c),k=esc(c.id),r=rv(c),last=c.log[0];return `<a class="pc" href="#k-${k}" data-s="${esc([c.name,c.role,c.race,c.place,c.faction,c.status].join(' ').toLowerCase())}">
+<div><h3>${esc(c.name)}</h3><span class="m">${esc(o.sub)}</span></div>
+<span class="chip r${r}"><span class="dots" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i${i<=r?' class="f"':''}></i>`).join('')}</span>${REL[r]}</span>
+${c.pers?`<p class="clip" style="margin:0">${esc(c.pers)}</p>`:''}
+${last?`<p class="m clip" style="margin:0"><b>${esc(last.d)}:</b> ${esc(last.t)}</p>`:''}</a>`};
+
+const wait=h=>mode=='db'&&!loaded&&!Object.keys(S.chars).length?'<p class="empty">Henter karakterer…</p>':h;
+const meV=()=>{const c=S.chars[S.meta.me];if(c)return sheet(c,true);const l=pcs();
+ if(!l.length)return wait(`<section class="card empty"><h3 style="justify-content:center">Ingen karakter endnu</h3><p>Opret din egen karakter for at komme i gang.</p><button class="pri" data-a="newme">Opret din karakter</button></section>`);
+ return `<section class="card"><h3>Hvem er dig?</h3><p>Vælg den karakter, du selv spiller.</p><div class="pick">${l.map(c=>`<button data-a="setme" data-k="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div></section>`};
+const groupV=()=>{const l=pcs().filter(c=>c.id!=S.meta.me);return `<div class="ghead"><h2>Dine rejsefæller</h2><button class="pri" data-a="new">+ Ny rejsefælle</button></div>`+
+ (l.length?`<div class="grid">${l.map(card).join('')}</div>`:wait('<p class="empty">Ingen rejsefæller endnu.</p>'))};
+let q='';
+const npcV=()=>{const l=list().filter(c=>c.kind=='npc').sort((a,b)=>String(a.name).localeCompare(String(b.name),'da'));return `<div class="ghead"><h2>NPC'er</h2><button class="pri" data-a="newnpc">+ Ny NPC</button></div>`+
+ (l.length?`<div class="srch"><label for="q">Søg i navn, rolle, sted eller tilhørsforhold</label><input id="q" type="search" value="${esc(q)}"></div><div class="grid" id="ng">${l.map(card).join('')}</div><p class="empty" id="nq" hidden>Ingen NPC'er passer til søgningen.</p>`:wait(`<p class="empty">Ingen NPC'er endnu. Tryk "+ Ny NPC", når I møder nogen.</p>`))};
+const filt=()=>{const t=q.trim().toLowerCase();let n=0;V.querySelectorAll('#ng .pc').forEach(a=>{const h=!!t&&!a.dataset.s.includes(t);a.hidden=h;if(!h)n++});const e=$('#nq');if(e)e.hidden=n>0};
+const dataV=()=>`<section class="card"><h3>Kampagne</h3><div class="fg"><div><label for="m-camp">Kampagne</label><input id="m-camp" data-m="camp" value="${esc(S.meta.camp)}"></div><div><label for="m-date">Dato i spillet</label><input id="m-date" data-m="date" value="${esc(S.meta.date)}"></div></div></section>
+<section class="card"><h3>Sikkerhedskopi</h3><p>Gem alle karakterer som tekst (JSON), og sæt teksten ind herunder for at gendanne dem.</p>
+<div class="acts"><button data-a="copy">Kopiér som JSON</button><button data-a="dl" id="dlb"${dlns?'':' hidden'}>Hent som fil</button></div>
+<label for="imp">Indsæt JSON</label><textarea id="imp" rows="5"></textarea>
+<label for="impf" style="margin-top:12px">Eller vælg en fil</label><input id="impf" type="file" accept=".json,application/json">
+<div class="acts"><button data-a="imp">Importér</button></div><p class="m" id="msg" role="status"></p></section>
+<section class="card"><h3>Start forfra</h3><p>Sletter alle karakterer og NPC'er, også eksemplerne, så du kan føre din egen gruppe ind.</p><button class="danger" data-a="wipe">Slet alt</button></section>
+<p class="m">${mode=='db'?'Karaktererne gemmes i din Claude-konto og kan ses på alle dine enheder.':'Alt gemmes på denne iPad og virker uden internet. Tag en sikkerhedskopi en gang imellem.'}</p>`;
+
+const hdr=()=>{const n=pcs().length;$('#sub').textContent=[S.meta.camp,S.meta.date,`${n} ${n==1?'helt':'helte'}`].filter(Boolean).join(' · ');$('#smp').hidden=!S.meta.sample};
+const render=()=>{pend=false;const r=location.hash.slice(1)||'mig';
+ document.querySelectorAll('nav a').forEach(a=>{const h=a.getAttribute('href').slice(1),on=h==r||(r.startsWith('k-')&&h==(S.chars[r.slice(2)]?.kind=='npc'?'npc':'gruppen'));a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ hdr();let h;
+ if(r=='data')h=dataV();else if(r=='gruppen')h=groupV();else if(r=='npc')h=npcV();
+ else if(r.startsWith('k-')){const c=S.chars[r.slice(2)];h=c?(c.id==S.meta.me?sheet(c,true):profile(c)):wait('<p class="empty">Karakteren findes ikke. <a class="back" href="#gruppen">Til gruppen</a></p>')}
+ else h=meV();
+ V.innerHTML=h;if(r=='npc')filt()};
+const busyField=()=>{const a=document.activeElement;return a&&V.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+const later=()=>{if(busyField())pend=true;else render()};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!busyField())render()},0));
+const upd=id=>{const c=S.chars[id];if(!c)return;const o=calc(c),sel=`[data-k="${CSS.escape(id)}"]`;
+ V.querySelectorAll(sel+' [data-c]').forEach(el=>{const k=el.dataset.c;if(k in o&&el.textContent!==String(o[k]))el.textContent=o[k]});
+ V.querySelectorAll(sel+' [data-bar]').forEach(el=>{const p=el.dataset.bar=='hp'?o.hpp:o.xpp;el.style.width=p+'%';el.classList.toggle('low',el.dataset.bar=='hp'&&p<25)})};
+
+/* Gemning */
+const save=id=>{dirty.add(id);keep();clearTimeout(tm[id]);tm[id]=setTimeout(()=>flush(id),500)};
+const saveMeta=()=>save('_meta');
+const flush=async id=>{if(!db){dirty.delete(id);return}
+ if(busy[id]){again[id]=1;return}busy[id]=1;
+ try{if(id=='_meta')await db.doc('meta/app').set({...S.meta});
+  else if(S.chars[id])await db.doc('chars/'+id).set(JSON.parse(JSON.stringify(S.chars[id])));
+  else await db.doc('chars/'+id).delete();
+  if(loaded)st('Gemt i din Claude-konto')}
+ catch(e){st(e&&e.code=='invalid_argument'?'Kun læseadgang: ændringer gemmes ikke':'Kunne ikke gemme: prøver igen ved næste ændring')}
+ busy[id]=0;if(again[id]){again[id]=0;flush(id)}else dirty.delete(id)};
+
+const setP=(o,p,v)=>{const k=p.split('.');let t=o;for(let i=0;i<k.length-1;i++){t=t[k[i]];if(t==null)return}t[k[k.length-1]]=v};
+const onIn=ev=>{const t=ev.target;
+ if(t.id=='q'){q=t.value;filt();return}
+ if(t.id=='impf'&&t.files?.[0]){t.files[0].text().then(x=>{$('#imp').value=x},()=>{});return}
+ if(t.dataset.m){S.meta[t.dataset.m]=t.value;saveMeta();hdr();return}
+ const p=t.dataset.p,id=t.closest('[data-k]')?.dataset.k,c=S.chars[id];if(!p||!c)return;
+ let v=t.value;if(t.dataset.t=='n')v=v.trim()===''?'':(isFinite(+v)?+v:v);if(t.dataset.t=='b')v=v=='1';
+ setP(c,p,v);save(id);upd(id)};
+V.addEventListener('input',onIn);V.addEventListener('change',onIn);
+
+const exp=()=>JSON.stringify({app:'heltebogen',v:1,meta:S.meta,chars:list()},null,1);
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+const newChar=me=>{const c=blank();if(!me&&S.meta.me){c.classes=[];c.name='Ny rejsefælle'}S.chars[c.id]=c;save(c.id);if(me||!S.meta.me){S.meta.me=c.id;saveMeta()}
+ const h='#'+(me?'mig':'k-'+c.id);if(location.hash==h){edit=true;render()}else{keepEdit=true;location.hash=h}};
+V.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,id=b.closest('[data-k]')?.dataset.k,c=S.chars[id],i=+b.dataset.i,v=+b.dataset.v;
+ const ch=f=>{if(!c)return;f();save(id);render()};
+ switch(a){
+ case'hp':if(c){c.hp=Math.max(-10,Math.min(num(c.hpMax),num(c.hp)+v));save(id);upd(id)}break;
+ case'edit':edit=!edit;arm=null;render();break;
+ case'tac':tac=Math.max(-10,Math.min(10,tac+v));$('#tacv').textContent=tac;if(c)upd(id);break;
+ case'addc':ch(()=>c.classes.push({c:'Fighter',l:1}));break;
+ case'rmc':ch(()=>c.classes.splice(i,1));break;
+ case'addw':ch(()=>c.wpn.push({n:'Nyt våben',r:false,b:0,d:'1d6 / 1d6',s:5}));break;
+ case'rmw':ch(()=>c.wpn.splice(i,1));break;
+ case'adds':ch(()=>c.spl.push({n:'',l:1,u:false}));break;
+ case'rms':ch(()=>c.spl.splice(i,1));break;
+ case'sp':ch(()=>{c.spl[i].u=!c.spl[i].u});break;
+ case'rel':ch(()=>{c.rel=v});break;
+ case'addlog':{const t=$('#lg-t').value.trim();if(!t){$('#lg-t').focus();return}ch(()=>c.log.unshift({d:$('#lg-d').value.trim(),t,at:Date.now()}));break}
+ case'rmlog':if(arm!=='log'+i){arm='log'+i;b.textContent='Tryk igen';return}arm=null;ch(()=>c.log.splice(i,1));break;
+ case'addx':ch(()=>c.extra.push({t:'',v:''}));break;
+ case'rmx':ch(()=>c.extra.splice(i,1));break;
+ case'day':ch(()=>c.spl.forEach(s=>{s.u=false}));break;
+ case'setme':S.meta.me=id;saveMeta();edit=false;render();break;
+ case'del':if(arm!==id){arm=id;b.textContent='Tryk igen for at slette';return}
+  delete S.chars[id];save(id);if(S.meta.me==id){S.meta.me=null;saveMeta()}arm=null;{const d=c.kind=='npc'?'#npc':'#gruppen';if(location.hash==d)render();else location.hash=d}break;
+ case'new':newChar(false);break;
+ case'newnpc':{const n2=blank();Object.assign(n2,{kind:'npc',classes:[],name:'Ny NPC',status:'Levende'});S.chars[n2.id]=n2;save(n2.id);keepEdit=true;location.hash='#k-'+n2.id;break}
+ case'newme':newChar(true);break;
+ case'copy':{const j=exp(),fail=()=>{$('#imp').value=j;$('#imp').select();msg('Kunne ikke kopiere automatisk. Teksten står i feltet herunder.')};
+  try{navigator.clipboard.writeText(j).then(()=>msg('Kopieret til udklipsholderen.'),fail)}catch(_){fail()}break}
+ case'dl':if(dlns)Promise.resolve().then(()=>dlns.save({filename:'heltebogen.json',data:exp()})).then(()=>msg('Filen er gemt.'),()=>msg('Filen blev ikke gemt.'));break;
+ case'imp':{let d;try{d=JSON.parse($('#imp').value)}catch(_){msg('Teksten er ikke gyldig JSON.');return}
+  const arr=d&&(Array.isArray(d.chars)?d.chars:Object.values(d.chars||{})).filter(x=>x&&typeof x=='object');
+  if(!arr||!arr.length){msg('Fandt ingen karakterer i teksten.');return}
+  if(arm!=='imp'){arm='imp';b.textContent=`Tryk igen for at importere ${arr.length} karakterer`;return}
+  arr.forEach(x=>{const nid2=String(x.id||'').replace(/[^\w-]/g,'').slice(0,60)||nid();S.chars[nid2]=norm(x,nid2);save(nid2)});
+  if(d.meta&&typeof d.meta=='object'){S.meta={...S.meta,...d.meta,sample:false};if(!S.chars[S.meta.me])S.meta.me=null;saveMeta()}
+  arm=null;render();msg(`${arr.length} karakterer importeret.`);break}
+ case'wipe':if(arm!=='wipe'){arm='wipe';b.textContent='Tryk igen for at slette alt';return}
+  Object.keys(S.chars).forEach(k=>{delete S.chars[k];save(k)});S.meta={...S.meta,me:null,sample:false};saveMeta();arm=null;location.hash='#mig';render();break;
+ }});
+addEventListener('hashchange',()=>{edit=keepEdit;keepEdit=false;arm=null;render();scrollTo(0,0)});
+
+const SEED={"meta": {"me": "merovan", "camp": "Cormyr", "date": "1357 DR", "sample": true}, "chars": {"merovan": {"id": "merovan", "o": 1, "name": "Merovan Thal", "player": "", "race": "Menneske", "align": "Neutral god", "deity": "Mielikki", "classes": [{"c": "Ranger", "l": 4}], "xp": 11200, "xpNext": 18000, "hp": 27, "hpMax": 34, "ac": 5, "acNote": "Nittet læder og DEX", "thac0o": "", "saveo": ["", "", "", "", ""], "ab": {"str": "17", "dex": "16", "con": "15", "int": "12", "wis": "14", "cha": "11"}, "wpn": [{"n": "Langsværd", "r": false, "b": 0, "d": "1d8 / 1d12", "s": 5}, {"n": "Kortsværd", "r": false, "b": 0, "d": "1d6 / 1d8", "s": 3}, {"n": "Langbue", "r": true, "b": 0, "d": "1d6 / 1d6", "s": 8}], "spl": [], "gear": "Rygsæk, 50 fod reb, proviant til 5 dage, fyrtøj, 2 portioner lægeurter, kort over Kongeskoven", "coin": {"pp": 2, "gp": 64, "ep": 0, "sp": 23, "cp": 8}, "special": "Sporing. Foretrukken fjende: gnoller (+4 på ramme). Kæmper med to våben i let rustning. Skjuler sig og bevæger sig lydløst i naturen.", "notes": "Lovede ridder Thormund 50 gm for at finde den forsvundne vogn på vejen mod Eveningstar.", "look": "Høj og senet, mørkt hår samlet i en læderrem, ar over venstre øjenbryn. Lugter altid lidt af bålrøg.", "pers": "Fåmælt og vagtsom. Taler lavt og kort, men tøer op over for dyr og børn.", "bg": "Søn af en skovfoged i Kongeskoven. Mistede sin familie ved et gnollangreb for syv vintre siden.", "goal": "Finde gnollhøvdingen Skarrak og vinde ridderne i Eveningstars tillid."}, "ilsabet": {"id": "ilsabet", "o": 2, "name": "Ilsabet Duskvæver", "player": "Mette", "race": "Halvelver", "align": "Kaotisk god", "deity": "Sehanine", "classes": [{"c": "Fighter", "l": 3}, {"c": "Mage", "l": 3}], "xp": 7400, "xpNext": 8000, "hp": 17, "hpMax": 20, "ac": 3, "acNote": "Elverbrynje og DEX", "thac0o": "", "saveo": ["", "", "", "", ""], "ab": {"str": "15", "dex": "17", "con": "13", "int": "17", "wis": "10", "cha": "12"}, "wpn": [{"n": "Langsværd +1", "r": false, "b": 1, "d": "1d8 / 1d12", "s": 5}, {"n": "Kortbue", "r": true, "b": 0, "d": "1d6 / 1d6", "s": 7}], "spl": [{"n": "Magic Missile", "l": 1, "u": true}, {"n": "Sleep", "l": 1, "u": false}, {"n": "Web", "l": 2, "u": false}], "gear": "Bog med besværgelser, komponentpung, rejsekappe", "coin": {"pp": 0, "gp": 38, "ep": 4, "sp": 12, "cp": 0}, "special": "Infravision 60 fod. 30 % modstand mod søvn- og charm-magi. Finder skjulte døre lettere.", "notes": "", "role": "Kriger og magiker", "rel": 3, "relTxt": "Hun dækkede Merovan ved vadestedet. Han stoler på hende i kamp, men forstår ikke hendes magi.", "look": "Sølvgråt hår i én lang fletning, grønne øjne, elverbrynje under en støvet rejsekappe.", "pers": "Nysgerrig og hurtig i replikken. Griner højt, også når det passer dårligt.", "voice": "Kalder alle »kære ven«. Trommer med fingrene, når hun tænker.", "quotes": "»Magi er bare matematik med bedre lys.«", "bg": "Voksede op blandt mennesker i Suzail og taler sjældent om sin elverslægt.", "goal": "Leder efter sin forsvundne læremester, magikeren Aldoran.", "secret": "Bærer et forseglet brev, som hun aldrig åbner.", "ooc": "Mette har nævnt, at Aldoran måske arbejder for Zhentarim.", "log": [{"d": "1357 DR, Mirtul", "t": "Ilsabet holdt gnollerne tilbage med Web ved vadestedet, så Merovan kunne skyde.", "at": 1797500000000}, {"d": "1357 DR, Tarsakh", "t": "Første møde på kroen i Arabel. Hun vandt en armlægning mod Bror.", "at": 1797400000000}]}, "bror": {"id": "bror", "o": 3, "name": "Bror Stenhammer", "player": "Jonas", "race": "Dværg", "align": "Lovlig god", "deity": "Moradin", "classes": [{"c": "Cleric", "l": 4}], "xp": 6400, "xpNext": 13000, "hp": 30, "hpMax": 30, "ac": 3, "acNote": "Båndbrynje og skjold", "thac0o": "", "saveo": ["", "", "", "", ""], "ab": {"str": "16", "dex": "9", "con": "17", "int": "10", "wis": "16", "cha": "9"}, "wpn": [{"n": "Krigshammer", "r": false, "b": 0, "d": "1d4+1 / 1d4", "s": 4}], "spl": [{"n": "Cure Light Wounds", "l": 1, "u": true}, {"n": "Cure Light Wounds", "l": 1, "u": false}, {"n": "Bless", "l": 1, "u": false}, {"n": "Hold Person", "l": 2, "u": false}, {"n": "Spiritual Hammer", "l": 2, "u": false}], "gear": "Helligt symbol, 3 flasker helligt vand, tæppe, lanterne", "coin": {"pp": 0, "gp": 22, "ep": 0, "sp": 40, "cp": 15}, "special": "Bortvise udøde. Infravision 60 fod. Bonus på redningskast mod gift og magi. Opdager skrånende gange i stenbygninger.", "notes": "Vil have tempelet i Arabel til at velsigne hammeren.", "role": "Præst for Moradin", "rel": 4, "relTxt": "Bror plejede Merovans sår efter gnollerne. De deler pibe om aftenen.", "look": "Bredt skæg med jernringe, hammer i bæltet og et skjold med Moradins ambolt.", "pers": "Stædig og retfærdig, men overraskende blid over for de svage.", "voice": "Brummer gamle dværgesange. Siger »ved ambolten!«, når noget overrasker ham.", "quotes": "»Sten husker. Det samme gør jeg.«", "bg": "Forlod sin klan i Stjernebjergene efter en strid om en arv.", "goal": "Skaffe penge til at genopbygge et skrin for Moradin.", "secret": "Rygtet siger, at han blev forvist og ikke selv valgte at rejse.", "ooc": "", "log": [{"d": "1357 DR, Mirtul", "t": "Bror helede Merovan, der lå bevidstløs efter kampen ved vadestedet.", "at": 1797500000001}]}, "pip": {"id": "pip", "o": 4, "name": "Pip Underbugt", "player": "Ida", "race": "Halvling", "align": "Neutral", "deity": "", "classes": [{"c": "Thief", "l": 5}], "xp": 11200, "xpNext": 20000, "hp": 9, "hpMax": 24, "ac": 4, "acNote": "Læder og DEX", "thac0o": "", "saveo": ["", "", "", "", ""], "ab": {"str": "9", "dex": "18", "con": "14", "int": "13", "wis": "11", "cha": "14"}, "wpn": [{"n": "Kortsværd", "r": false, "b": 0, "d": "1d6 / 1d8", "s": 3}, {"n": "Slynge", "r": true, "b": 1, "d": "1d4+1 / 1d6+1", "s": 6}], "spl": [], "gear": "Tyveværktøj, gribekrog, 30 fod silkereb, mørk kappe", "coin": {"pp": 5, "gp": 120, "ep": 0, "sp": 7, "cp": 30}, "special": "Lommetyveri 60 %, åbne låse 55 %, finde og fjerne fælder 45 %, lydløs 70 %, skjule sig 60 %, lytte 25 %, klatre 80 %. Rygstik giver ×3 skade.", "notes": "Skylder Merovan 10 gm.", "role": "Tyv", "rel": 1, "relTxt": "Merovan har set Pip tage ting fra fremmedes lommer. Pip skylder ham 10 gm.", "look": "Lille og rund i ansigtet, krøllet rødt hår og en kappe med alt for mange lommer.", "pers": "Charmerende, altid sulten og altid på vej et andet sted hen.", "voice": "Kalder Merovan »Langben«. Spiser næsten hele tiden.", "quotes": "»Jeg har ikke stjålet det. Jeg fandt det bare, før det forsvandt.«", "bg": "Fra en halvlingfamilie i Wheloon. Påstår, at han var bagerlærling.", "goal": "Vil købe sin egen kro en dag.", "secret": "Vagterne i Arabel ser ud til at kende ham.", "ooc": "Ida har antydet, at Pip skylder penge til et tyvelaug.", "log": [{"d": "1357 DR, Tarsakh", "t": "Pip lånte 10 gm af Merovan og lovede at betale efter næste job.", "at": 1797400000001}]}, "corwin": {"id": "corwin", "o": 5, "name": "Corwin Sølvstreng", "player": "Kasper", "race": "Menneske", "align": "Kaotisk god", "deity": "Lliira", "classes": [{"c": "Bard", "l": 3}], "xp": 3000, "xpNext": 5000, "hp": 12, "hpMax": 14, "ac": 7, "acNote": "Læder og DEX", "thac0o": "", "saveo": ["", "", "", "", ""], "ab": {"str": "11", "dex": "15", "con": "12", "int": "14", "wis": "10", "cha": "17"}, "wpn": [{"n": "Langsværd", "r": false, "b": 0, "d": "1d8 / 1d12", "s": 5}, {"n": "Dolk (kast)", "r": true, "b": 0, "d": "1d4 / 1d3", "s": 2}], "spl": [{"n": "Charm Person", "l": 1, "u": false}, {"n": "Grease", "l": 1, "u": false}], "gear": "Lut, fint tøj, blæk og pergament", "coin": {"pp": 0, "gp": 15, "ep": 0, "sp": 44, "cp": 3}, "special": "Inspirerer gruppen med sang. Modsang mod lydbaseret magi. Kender sagn og legender.", "notes": "Skriver en ballade om gruppen.", "role": "Bard", "rel": 2, "relTxt": "Corwin skriver en ballade om gruppen og vil gerne høre Merovans historie.", "look": "Klædt i blåt og sølv, lut på ryggen og et smil med for mange tænder.", "pers": "Udadvendt, smigrende og ivrig efter en god historie.", "voice": "Taler på rim, når han er nervøs. Bukker dybt for adelige.", "quotes": "»Et sværd vinder en kamp. En sang vinder en generation.«", "bg": "Har optrådt ved hoffet i Suzail, siger han selv.", "goal": "Vil være kongelig hofbard.", "secret": "", "ooc": "", "log": []}, "thormund": {"id": "thormund", "kind": "npc", "o": 10, "name": "Ridder Thormund Ravnsbjerg", "race": "Menneske", "role": "Ridder af Den Lilla Drage", "place": "Eveningstar", "faction": "Purple Dragons", "status": "Levende", "rel": 3, "relTxt": "Hyrede Merovan til at finde den forsvundne vogn for 50 gm.", "look": "Grånende skæg, lilla kappe med dragemærke, halter på venstre ben.", "pers": "Ærlig og utålmodig. Har ingen tålmodighed med embedsmænd fra Suzail.", "voice": "Banker i bordet, når han vil have ro.", "quotes": "»En ridder holder sit ord, også når kongen ikke ser det.«", "bg": "Kæmpede mod orker i Stonelands for tyve år siden.", "goal": "Vil finde vognen med skattepenge, før Suzail opdager tabet.", "secret": "Vognen havde måske mere med sig end skattepenge.", "ooc": "", "log": [{"d": "1357 DR, Tarsakh", "t": "Gav gruppen opgaven med den forsvundne vogn på kroen i Arabel.", "at": 1797400000002}], "extra": [], "classes": []}, "marta": {"id": "marta", "kind": "npc", "o": 11, "name": "Marta Hvedeløkke", "race": "Menneske", "role": "Kroejer på Det Gyldne Neg", "place": "Arabel", "faction": "", "status": "Levende", "rel": 3, "relTxt": "Giver Merovan et værelse til halv pris mod nyt fra skoven.", "look": "Kraftig, melede hænder og et rødt forklæde.", "pers": "Varm, men glemmer aldrig en ubetalt regning.", "voice": "Kalder alle under tredive for »lille ven«.", "quotes": "", "bg": "Har drevet kroen i Arabel, siden hendes mand døde.", "goal": "Vil have vejene sikre igen, så handlen vender tilbage.", "secret": "Fortæller alt videre til vagtkaptajnen.", "ooc": "", "log": [{"d": "1357 DR, Tarsakh", "t": "Gruppen mødtes første gang i hendes skænkestue.", "at": 1797400000003}], "extra": [], "classes": []}, "skarrak": {"id": "skarrak", "kind": "npc", "o": 12, "name": "Skarrak", "race": "Gnoll", "role": "Gnollhøvding", "place": "Kongeskoven", "faction": "Blodpoterne", "status": "Levende", "rel": 0, "relTxt": "Dræbte Merovans familie. Merovan har svoret at finde ham.", "look": "Enorm gnoll med hyæneskind over skuldrene og et afbidt øre.", "pers": "Snu og grusom. Lader andre kæmpe først.", "voice": "", "quotes": "", "bg": "Har plyndret landsbyer langs skovkanten i ti år.", "goal": "Ukendt. Rygter siger, at han samler stammerne.", "secret": "Nogen i Arabel betaler ham måske.", "ooc": "DM'en har antydet, at Skarrak ikke arbejder alene.", "log": [{"d": "1357 DR, Mirtul", "t": "Gnoller med Skarraks mærke angreb gruppen ved vadestedet.", "at": 1797500000002}], "extra": [], "classes": []}, "aldoran": {"id": "aldoran", "kind": "npc", "o": 13, "name": "Aldoran Vintervej", "race": "Menneske", "role": "Magiker", "place": "Ukendt", "faction": "", "status": "Forsvundet", "rel": 2, "relTxt": "Merovan har aldrig mødt ham. Kender ham kun gennem Ilsabet.", "look": "Ifølge Ilsabet høj og skaldet med blå tatoveringer på hænderne.", "pers": "Ifølge Ilsabet streng, men retfærdig.", "voice": "", "quotes": "", "bg": "Ilsabets læremester. Forsvandt for et år siden.", "goal": "", "secret": "", "ooc": "", "log": [], "extra": [], "classes": []}}};
+const boot=()=>{mode='local';loaded=true;st('Gemt på denne enhed · virker offline');
+ try{if(localStorage.getItem(LS)==null){const d=SEED;S.meta={...META,...d.meta};for(const[id,c]of Object.entries(d.chars))S.chars[id]=norm(c,id);keep()}}catch(_){}
+ try{navigator.storage?.persist?.()}catch(_){}
+ dlns={save:async({filename,data})=>{const f=new File([data],filename,{type:'application/json'});
+  if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});
+  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+ render();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})};
+render();boot();
+}
+</script>
+</body>
+</html>
